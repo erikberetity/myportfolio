@@ -65,6 +65,15 @@
   z-index: 9999;
   mix-blend-mode: difference;
   transition: transform 0.2s ease;
+  left: -100px;
+  top: -100px;
+}
+
+/* No custom cursor on touch devices */
+@media (hover: none) {
+  .custom-cursor {
+    display: none;
+  }
 }
 
 /* Smooth transitions for dark mode */

@@ -1,8 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { profile, fullName } from '../data/profile';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
+  const socialLinks = [
+    { label: 'LinkedIn', href: profile.links.linkedin },
+    { label: 'GitHub', href: profile.links.github },
+    { label: 'Instagram', href: profile.links.instagram },
+  ].filter((link) => link.href);
 
   return (
     <footer className="py-16 bg-black text-white relative">
@@ -18,11 +24,11 @@ const Footer: React.FC = () => {
             <p className="text-neutral-400 mb-6">
               Open for freelance opportunities and interesting projects.
             </p>
-            <a 
-              href="mailto:bereticerik@gmail.com"
+            <a
+              href={`mailto:${profile.email}`}
               className="text-white hover:text-neutral-400 transition-colors duration-300"
             >
-              bereticerik@gmail.com
+              {profile.email}
             </a>
           </motion.div>
 
@@ -36,7 +42,7 @@ const Footer: React.FC = () => {
             <h3 className="text-2xl font-light mb-6">Navigation</h3>
             <ul className="space-y-4">
               <li>
-                <a href="#home" className="text-neutral-400 hover:text-white transition-colors duration-300">
+                <a href="#hero" className="text-neutral-400 hover:text-white transition-colors duration-300">
                   Home
                 </a>
               </li>
@@ -65,31 +71,18 @@ const Footer: React.FC = () => {
             viewport={{ once: true }}
           >
             <h3 className="text-2xl font-light mb-6">Social</h3>
-            <div className="flex space-x-6">
-              <a 
-                href="https://github.com/erikberetity" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-neutral-400 hover:text-white transition-colors duration-300"
-              >
-                GitHub
-              </a>
-              <a 
-                href="https://linkedin.com" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-neutral-400 hover:text-white transition-colors duration-300"
-              >
-                LinkedIn
-              </a>
-              <a 
-                href="https://www.instagram.com/beretityerik/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-neutral-400 hover:text-white transition-colors duration-300"
-              >
-                Instagram
-              </a>
+            <div className="flex flex-wrap gap-6">
+              {socialLinks.map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-neutral-400 hover:text-white transition-colors duration-300"
+                >
+                  {label}
+                </a>
+              ))}
             </div>
           </motion.div>
         </div>
@@ -103,7 +96,7 @@ const Footer: React.FC = () => {
         >
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-neutral-400 text-sm">
-              © {currentYear} Beretity Erik. All rights reserved.
+              © {currentYear} {fullName}. All rights reserved.
             </p>
             <div className="mt-4 md:mt-0"></div>
           </div>

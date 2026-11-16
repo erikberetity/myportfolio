@@ -9,10 +9,9 @@ const About: React.FC = () => {
   });
 
   return (
-    <section id="about" className="py-32 bg-black text-white relative">
+    <section id="about" ref={ref} className="py-32 bg-black text-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          ref={ref}
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ duration: 1 }}
@@ -25,8 +24,7 @@ const About: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           <motion.div
-            ref={ref}
-            initial={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 0, x: -50 }}
             animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
             transition={{ duration: 1, delay: 0.2 }}
           >
@@ -46,8 +44,7 @@ const About: React.FC = () => {
           </motion.div>
 
           <motion.div
-            ref={ref}
-            initial={{ opacity: 0, x: 50 }}
+              initial={{ opacity: 0, x: 50 }}
             animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
             transition={{ duration: 1, delay: 0.4 }}
             className="grid grid-cols-2 gap-8"
@@ -91,7 +88,6 @@ const About: React.FC = () => {
         </div>
 
         <motion.div
-          ref={ref}
           initial={{ opacity: 0, y: 50 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 1, delay: 0.6 }}

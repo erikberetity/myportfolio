@@ -1,12 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { profile } from '../data/profile';
 
 const Hero: React.FC = () => {
-  const text = "SYSTEM ADMINISTRATOR / NETWORK ENGINEER / INFRASTRUCTURE SUPPORT";
+  const text = "IT ENGINEER / SYSTEM ADMINISTRATOR / NETWORK ENGINEER / INFRASTRUCTURE SUPPORT";
   const letters = Array.from(text);
 
   return (
-    <section className="min-h-screen flex flex-col justify-center bg-black text-white px-4 relative overflow-hidden">
+    <section id="hero" className="min-h-screen flex flex-col justify-center bg-black text-white px-4 relative overflow-hidden">
       {/* Background animated gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-neutral-950 via-neutral-900 to-neutral-950 opacity-50" />
       
@@ -29,10 +30,12 @@ const Hero: React.FC = () => {
           className="mb-8"
         >
           <h1 className="text-7xl md:text-8xl lg:text-9xl font-light tracking-tighter">
-            Erik 
-            
-            <span className="text-neutral-400"> Beretity</span>
+            {profile.firstName}{' '}
+            <span className="text-neutral-400">{profile.lastName}</span>
           </h1>
+          <p className="mt-6 text-xl md:text-2xl tracking-[0.3em] uppercase text-white">
+            {profile.title}
+          </p>
         </motion.div>
 
         <motion.h2 
@@ -87,7 +90,7 @@ const Hero: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.8 }}
-          className="mt-24"
+          className="mt-24 flex flex-wrap items-center gap-10"
         >
           <motion.a
             href="#contact"
@@ -97,6 +100,18 @@ const Hero: React.FC = () => {
           >
             Let's collaborate →
           </motion.a>
+          {profile.resumeUrl && (
+            <motion.a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="text-neutral-400 text-lg border-b-2 border-neutral-600 pb-2 hover:text-white hover:border-white transition-colors duration-300"
+            >
+              Download CV ↓
+            </motion.a>
+          )}
         </motion.div>
       </div>
 
