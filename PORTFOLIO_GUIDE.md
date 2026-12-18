@@ -18,18 +18,19 @@ public/index.html            Shared HTML shell; the <head> is injected per mode
 public/fl/                   Freelance favicons + social share image (og.jpg)
 scripts/portfolio-mode.js    Reads PORTFOLIO_MODE, runs react-scripts, writes robots/sitemap for freelance
 scripts/optimize-images.js   Turns originals in assets-source/ into AVIF + WebP (npm run images)
+scripts/cutout-portrait.js   Removes the white background from the hero portrait (npm run cutout)
 assets-source/               Original, full-size images (portrait, project screenshots) — not shipped
 src/index.tsx                Picks the mode at build time
 src/modes/original/          The original site, unchanged (own CSS, Tailwind, custom cursor, head.html)
 src/modes/freelance/
-  index.tsx                  Entry: fonts + global CSS
-  App.tsx                    Page composition and section numbering
+  index.tsx                  Entry: fonts (Geologica, Instrument Serif, Geist Mono) + global CSS
+  App.tsx                    Page composition
   head.html                  Title, meta, Open Graph, JSON-LD structured data
   freelance.css              Design tokens (colours, type scale), helpers, reveal animations
   data/site.ts               ← your name, email, availability, social links
   data/projects.ts           ← Selected Work
-  data/content.ts            ← Services and Process copy
-  components/                Nav, Hero, Work, Sections (About/Services/Process), Closing (Contact/Footer)
+  data/content.ts            ← About, What I do, approach and contact copy; About photos
+  components/                Nav, Hero, Work, Sections (About / What I do), Closing (contact + footer)
   assets/img/                Generated, optimised images
 vercel.json                  Pins Vercel's build command to `npm run build`
 ```
@@ -102,8 +103,8 @@ tag (`git switch -c restore portfolio-original-v1`) and merge it.
 
 Only publish work the client has agreed to show. Don't add testimonials or results you can't back up.
 
-If no project is published, the Work section, its nav link and the "Explore my work" button are hidden
-automatically (the button becomes "See what I do" and points to Services).
+If no project is published, the Work section and its nav link are hidden automatically, and the hero's
+"See the work" link becomes "About me".
 
 ## 6. Updating personal information
 
@@ -114,9 +115,14 @@ Everything lives in `src/modes/freelance/data/site.ts`:
 - **Availability:** `availability.show` (true/false) and `availability.text`.
 - **Social links:** edit `socials`; an empty URL hides that link. Also update the `sameAs` list in
   `src/modes/freelance/head.html` so search engines see the same profiles.
-- **About text:** `src/modes/freelance/components/Sections.tsx` (`About`).
-- **Services / Process:** `src/modes/freelance/data/content.ts`.
-- **Page title, description, share image:** `src/modes/freelance/head.html` and `public/fl/og.jpg`.
+- **About, What I do, contact copy:** `src/modes/freelance/data/content.ts`.
+- **About photos:** add real photos (travel, tennis, climbing, everyday life) to `assets-source/`,
+  run them through `npm run images`, and list them in `aboutPhotos` in `content.ts`. The fanned photo
+  collection appears automatically once the list has items. No stock or AI images.
+- **Hero portrait:** replace `assets-source/portrait/erik-portrait-original.jpg` (white background works
+  best), then run `npm run cutout && npm run images`.
+- **Page title, description, share image:** `src/modes/freelance/head.html` and `public/fl/og.jpg`
+  (1200×630; the favicons in `public/fl/` use the same Б. in Geologica).
 
 ## 7. Deployment
 

@@ -1,199 +1,247 @@
-.sectionHead {
-  display: grid;
-  gap: 1.5rem;
-  margin-bottom: clamp(3rem, 6vw, 6rem);
-}
-
-/* ---------- About ---------- */
+/* ==========================================================================
+   About + What I do — light, compact, no labels or separators.
+   ========================================================================== */
 
 .about {
-  padding-block: var(--section);
-  border-top: 1px solid var(--line);
+  padding-block: var(--section) calc(var(--section) * 0.6);
 }
 
 .aboutGrid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: clamp(16px, 2vw, 32px);
-  row-gap: clamp(2.5rem, 5vw, 4.5rem);
+  row-gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
 }
 
-.aboutHead {
-  grid-column: 1 / span 5;
-  display: grid;
-  gap: 1.5rem;
-  align-content: start;
+.aboutTitle,
+.servicesTitle {
+  font-size: clamp(3.2rem, 1rem + 8.4vw, 9.5rem);
+  font-weight: 820;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+}
+
+.aboutTitle {
+  grid-column: 1 / span 6;
 }
 
 .aboutCopy {
-  grid-column: 7 / span 6;
+  grid-column: 8 / span 5;
   display: grid;
-  gap: 1.25rem;
-  font-size: 1.0625rem;
+  gap: 1.1rem;
   color: var(--muted);
-  max-width: 58ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  max-width: 34rem;
+  padding-top: clamp(0.25rem, 1vw, 1rem);
 }
 
 .aboutLead {
+  color: var(--ink);
+  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.4rem;
+}
+
+.signature {
+  margin-top: 0.75rem;
   font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
-  line-height: 1.2;
-  color: var(--ink);
-  margin-bottom: 0.5rem;
+  font-size: clamp(3rem, 2.4rem + 2vw, 4.5rem);
+  line-height: 1;
+  color: var(--accent-ink);
+}
+.signature > span[aria-hidden] {
+  display: inline-block;
+  transform: rotate(-6deg);
+  transform-origin: left bottom;
 }
 
-.facts {
+/* ---------- Photo collection (shown once real photos exist) ---------- */
+
+.withPhotos .aboutTitle {
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1.5rem clamp(16px, 2vw, 32px);
-  padding-top: 2rem;
-  border-top: 1px solid var(--line);
 }
-.facts dt {
-  font-size: var(--fs-small);
-  color: var(--muted);
-  margin-bottom: 0.35rem;
-}
-.facts dd {
-  font-weight: 500;
-  line-height: 1.4;
+.withPhotos .aboutCopy {
+  grid-row: 2;
 }
 
-/* ---------- Services (dark) ---------- */
+.photos {
+  grid-column: 1 / span 6;
+  grid-row: 2;
+  position: relative;
+  height: clamp(320px, 34vw, 520px);
+}
+.photo {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * 14%);
+  width: 48%;
+  transform: rotate(calc((var(--i) - 1.5) * 3deg)) translateY(calc(var(--i) * 4%));
+  transition: transform 0.7s var(--ease-out), left 0.7s var(--ease-out);
+  background: #fff;
+  padding: 8px 8px 0;
+  box-shadow: 0 10px 30px rgba(21, 21, 21, 0.12);
+}
+.photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.photoCaption {
+  display: block;
+  padding: 0.55rem 0 0.6rem;
+  color: var(--muted);
+}
+.photos:hover .photo {
+  left: calc(var(--i) * 18%);
+}
+.photo:hover {
+  transform: rotate(0deg) translateY(-3%) scale(1.03);
+  z-index: 5;
+}
+
+/* ---------- What I do ---------- */
 
 .services {
-  padding-block: var(--section);
+  padding-block: calc(var(--section) * 0.4) var(--section);
+}
+
+.servicesTitle {
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
 }
 
 .serviceList {
-  border-top: 1px solid var(--dark-line);
+  display: grid;
+  gap: clamp(1.75rem, 3.2vw, 3rem);
 }
 
 .service {
   display: grid;
-  grid-template-columns: minmax(3rem, 1fr) 5fr 4fr;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
   align-items: baseline;
-  gap: 1rem clamp(16px, 2vw, 32px);
-  padding-block: clamp(1.75rem, 3vw, 2.75rem);
-  border-bottom: 1px solid var(--dark-line);
+  transition: opacity 0.5s var(--ease);
+}
+.serviceList:hover .service:not(:hover) {
+  opacity: 0.32;
 }
 
 .serviceIndex {
-  font-size: var(--fs-small);
-  font-weight: 500;
-  color: var(--dark-muted);
-  transition: color 0.4s var(--ease);
+  grid-column: 1 / span 1;
+  color: var(--accent-ink);
 }
 
 .serviceTitle {
-  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.5rem);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-  transition: transform 0.6s var(--ease);
+  grid-column: 2 / span 7;
+  position: relative;
+  font-size: clamp(2rem, 1rem + 3.2vw, 4.25rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  transition: transform 0.6s var(--ease-out), font-variation-settings 0.6s var(--ease-out);
+  font-variation-settings: 'SHRP' 0;
+}
+.service:hover .serviceTitle {
+  transform: translateX(0.35em);
+  font-variation-settings: 'SHRP' 100;
+}
+.serviceTitle::before {
+  content: '';
+  position: absolute;
+  left: -0.32em;
+  top: 0.4em;
+  width: 0.18em;
+  height: 0.18em;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: scale(0);
+  transition: transform 0.5s var(--ease-out);
+}
+.service:hover .serviceTitle::before {
+  transform: scale(1);
 }
 
 .serviceText {
-  color: var(--dark-muted);
-  max-width: 42ch;
-}
-
-.service:hover .serviceIndex {
-  color: var(--accent);
-}
-.service:hover .serviceTitle {
-  transform: translateX(0.4rem);
-}
-
-/* ---------- Process ---------- */
-
-.process {
-  padding-block: var(--section);
-}
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 32px);
-}
-
-.step {
-  position: relative;
-  padding-top: 1.75rem;
-}
-
-.stepLine {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--ink);
-}
-.stepLine::after {
-  content: '';
-  position: absolute;
-  top: -3.5px;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.stepIndex {
-  display: block;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 2.25rem;
-  line-height: 1;
-  color: var(--accent-ink);
-  margin-bottom: 1.25rem;
-}
-
-.stepTitle {
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.6rem;
-}
-
-.stepText {
+  grid-column: 9 / span 4;
+  align-self: center;
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  max-width: 32rem;
 }
 
-@media (max-width: 1100px) {
-  .facts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 3rem;
+.approach {
+  margin-top: clamp(4rem, 9vw, 8rem);
+  max-width: 24em;
+  margin-left: auto;
+  font-size: clamp(1.5rem, 1.05rem + 1.7vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+
+.stage {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 0% 0.09em;
+  transition: background-size 0.9s var(--ease-out);
+  transition-delay: calc(0.35s + var(--i) * 0.14s);
+}
+.approach:global(.is-in) .stage,
+:global(.fl-no-observer) .stage {
+  background-size: 100% 0.09em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    background-size: 100% 0.09em;
+    transition: none;
   }
 }
 
-@media (max-width: 860px) {
-  .aboutHead,
-  .aboutCopy {
+/* ==========================================================================
+   Tablet & phone
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .aboutTitle,
+  .aboutCopy,
+  .photos {
     grid-column: 1 / -1;
   }
-  .service {
-    grid-template-columns: 2.5rem 1fr;
+  .withPhotos .aboutCopy {
+    grid-row: 3;
+  }
+  .serviceIndex {
+    grid-column: 1 / -1;
+    margin-bottom: 0.6rem;
+  }
+  .serviceTitle,
+  .serviceText {
+    grid-column: 1 / -1;
   }
   .serviceText {
-    grid-column: 2;
+    margin-top: 0.8rem;
+  }
+  .serviceList:hover .service:not(:hover) {
+    opacity: 1;
+  }
+  .approach {
+    margin-left: 0;
   }
 }
 
-@media (max-width: 600px) {
-  .facts {
-    grid-template-columns: 1fr 1fr;
+@media (max-width: 520px) {
+  .photos {
+    height: 92vw;
   }
-  .steps {
-    grid-template-columns: 1fr;
-    row-gap: 2.5rem;
+  .photo {
+    width: 62%;
+    left: calc(var(--i) * 12%);
   }
 }

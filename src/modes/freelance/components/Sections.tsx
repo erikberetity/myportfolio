@@ -1,111 +1,84 @@
 import React from 'react';
-import { services, processSteps } from '../data/content';
+import { about, aboutPhotos, approach, services } from '../data/content';
+import { Picture } from './Bits';
 import styles from './Sections.module.css';
 
-const n = (i: number) => String(i + 1).padStart(2, '0');
-
-export const About: React.FC<{ index: string }> = ({ index }) => {
-  const facts: [string, string][] = [
-    ['Born & raised', 'Serbia'],
-    ['Based in', 'Szeged, Hungary'],
-    ['Studied', 'Computer Science Operational Engineering, University of Szeged'],
-    ['Day job', 'IT engineer'],
-    ['Off screen', 'Tennis, climbing, travelling, new cities'],
-  ];
-
+/** Small fanned photo collection; spreads on hover/focus. Only renders when photos exist. */
+const PhotoStack: React.FC = () => {
+  if (aboutPhotos.length === 0) return null;
   return (
-    <section id="about" className={styles.about} aria-labelledby="about-title" data-nav="light">
-      <div className={`fl-container ${styles.aboutGrid}`}>
-        <div className={styles.aboutHead}>
-          <span className="fl-label" data-reveal>
-            <b>({index})</b> About
-          </span>
-          <h2 id="about-title" className="fl-h2" data-reveal style={{ ['--d' as string]: 1 }}>
-            A little about <span className="fl-em">me.</span>
-          </h2>
-        </div>
-
-        <div className={styles.aboutCopy}>
-          <p className={styles.aboutLead} data-reveal>
-            Born and raised in Serbia, now based in Hungary, I’ve always been fascinated by the place where technology
-            meets creativity.
-          </p>
-          <p data-reveal style={{ ['--d' as string]: 1 }}>
-            I graduated from the University of Szeged in Computer Science Operational Engineering and work full-time as
-            an IT engineer.
-          </p>
-          <p data-reveal style={{ ['--d' as string]: 2 }}>
-            Alongside that, I take on a handful of independent web projects each year, working directly with business
-            owners to create websites that feel personal, purposeful and genuinely theirs.
-          </p>
-          <p data-reveal style={{ ['--d' as string]: 3 }}>
-            Away from the screen, you’ll probably find me on a tennis court, on a climbing wall, or exploring a new
-            city.
-          </p>
-        </div>
-
-        <dl className={styles.facts}>
-          {facts.map(([k, v], i) => (
-            <div key={k} data-reveal style={{ ['--d' as string]: i }}>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
+    <ul className={styles.photos} aria-label="A few photos of me">
+      {aboutPhotos.slice(0, 4).map((p, i) => (
+        <li key={p.caption} className={styles.photo} style={{ ['--i' as string]: i }}>
+          <Picture image={p.image} sizes="(max-width: 760px) 60vw, 22vw" />
+          <span className={`fl-mono ${styles.photoCaption}`}>{p.caption}</span>
+        </li>
+      ))}
+    </ul>
   );
 };
 
-export const Services: React.FC<{ index: string }> = ({ index }) => (
-  <section id="services" className={`fl-dark ${styles.services}`} aria-labelledby="services-title" data-nav="dark">
-    <div className="fl-container">
-      <div className={styles.sectionHead}>
-        <span className="fl-label" data-reveal>
-          <b>({index})</b> Services
-        </span>
-        <h2 id="services-title" className="fl-h2" data-reveal style={{ ['--d' as string]: 1 }}>
-          How I can <span className="fl-em">help.</span>
-        </h2>
+export const About: React.FC = () => (
+  <section
+    id="about"
+    className={`${styles.about} ${aboutPhotos.length ? styles.withPhotos : ''}`}
+    aria-labelledby="about-title"
+    data-nav="light"
+  >
+    <div className={`fl-container ${styles.aboutGrid}`}>
+      <h2 id="about-title" className={styles.aboutTitle} data-reveal>
+        {about.title}
+      </h2>
+
+      <PhotoStack />
+
+      <div className={styles.aboutCopy}>
+        <p className={styles.aboutLead} data-reveal>
+          {about.lead}
+        </p>
+        {about.paragraphs.map((p, i) => (
+          <p key={i} data-reveal style={{ ['--d' as string]: i + 1 }}>
+            {p}
+          </p>
+        ))}
+        <p className={styles.signature} data-reveal style={{ ['--d' as string]: 4 }}>
+          <span aria-hidden="true">Ерик</span>
+          <span className="fl-sr-only">Erik</span>
+        </p>
       </div>
+    </div>
+  </section>
+);
+
+export const WhatIDo: React.FC = () => (
+  <section id="services" className={styles.services} aria-labelledby="services-title" data-nav="light">
+    <div className="fl-container">
+      <h2 id="services-title" className={styles.servicesTitle} data-reveal>
+        What I do.
+      </h2>
 
       <ol className={styles.serviceList}>
         {services.map((s, i) => (
           <li key={s.title} className={styles.service} data-reveal style={{ ['--d' as string]: i }}>
-            <span className={styles.serviceIndex}>{n(i)}</span>
+            <span className={`fl-mono ${styles.serviceIndex}`}>{String(i + 1).padStart(2, '0')}</span>
             <h3 className={styles.serviceTitle}>{s.title}</h3>
             <p className={styles.serviceText}>{s.text}</p>
           </li>
         ))}
       </ol>
-    </div>
-  </section>
-);
 
-export const Process: React.FC<{ index: string }> = ({ index }) => (
-  <section id="process" className={styles.process} aria-labelledby="process-title" data-nav="light">
-    <div className="fl-container">
-      <div className={styles.sectionHead}>
-        <span className="fl-label" data-reveal>
-          <b>({index})</b> Process
-        </span>
-        <h2 id="process-title" className="fl-h2" data-reveal style={{ ['--d' as string]: 1 }}>
-          From first chat <span className="fl-em">to launch.</span>
-        </h2>
-      </div>
-
-      <ol className={styles.steps}>
-        {processSteps.map((s, i) => (
-          <li key={s.title} className={styles.step} style={{ ['--d' as string]: i }}>
-            <span className={styles.stepLine} data-reveal="line" style={{ ['--d' as string]: i }} />
-            <div data-reveal style={{ ['--d' as string]: i + 1 }}>
-              <span className={styles.stepIndex}>{n(i)}</span>
-              <h3 className={styles.stepTitle}>{s.title}</h3>
-              <p className={styles.stepText}>{s.text}</p>
-            </div>
-          </li>
+      <p className={styles.approach} data-reveal>
+        {approach.before}
+        {approach.stages.map((stage, i) => (
+          <React.Fragment key={stage}>
+            <span className={styles.stage} style={{ ['--i' as string]: i }}>
+              {stage}
+            </span>
+            {i < approach.stages.length - 2 ? ', ' : i === approach.stages.length - 2 ? ' and ' : ''}
+          </React.Fragment>
         ))}
-      </ol>
+        {approach.after}
+      </p>
     </div>
   </section>
 );
