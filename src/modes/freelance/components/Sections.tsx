@@ -14,7 +14,7 @@ export const About: React.FC<{ index: string }> = ({ index }) => {
   ];
 
   return (
-    <section id="about" className={styles.about} aria-labelledby="about-title">
+    <section id="about" className={styles.about} aria-labelledby="about-title" data-nav="light">
       <div className={`fl-container ${styles.aboutGrid}`}>
         <div className={styles.aboutHead}>
           <span className="fl-label" data-reveal>
@@ -58,7 +58,7 @@ export const About: React.FC<{ index: string }> = ({ index }) => {
 };
 
 export const Services: React.FC<{ index: string }> = ({ index }) => (
-  <section id="services" className={`fl-dark ${styles.services}`} aria-labelledby="services-title">
+  <section id="services" className={`fl-dark ${styles.services}`} aria-labelledby="services-title" data-nav="dark">
     <div className="fl-container">
       <div className={styles.sectionHead}>
         <span className="fl-label" data-reveal>
@@ -83,7 +83,7 @@ export const Services: React.FC<{ index: string }> = ({ index }) => (
 );
 
 export const Process: React.FC<{ index: string }> = ({ index }) => (
-  <section id="process" className={styles.process} aria-labelledby="process-title">
+  <section id="process" className={styles.process} aria-labelledby="process-title" data-nav="light">
     <div className="fl-container">
       <div className={styles.sectionHead}>
         <span className="fl-label" data-reveal>

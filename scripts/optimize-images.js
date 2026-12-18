@@ -19,10 +19,16 @@ const outDir = path.join(root, 'src', 'modes', 'freelance', 'assets', 'img');
 /** name: output base name; crop: optional {left, top, width, height}; widths: sizes to emit */
 const images = [
   {
-    name: 'portrait',
-    input: src('portrait/erik-portrait-original.jpg'),
-    crop: { left: 224, top: 0, width: 920, height: 1150 }, // 4:5, centred on the face
-    widths: [480, 920],
+    // transparent cutout made by `npm run cutout`
+    name: 'portrait-cutout',
+    input: src('portrait/erik-portrait-cutout.png'),
+    widths: [640, 980, 1308],
+  },
+  {
+    name: 'fifty-felon-before-mobile',
+    input: src('projects/fifty-felon/before-mobile.png'),
+    crop: { left: 0, top: 0, width: 390, height: 822 },
+    widths: [390],
   },
   {
     name: 'fifty-felon-after-desktop',

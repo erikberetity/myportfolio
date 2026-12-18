@@ -15,6 +15,8 @@ import ffBefore1440Avif from '../assets/img/fifty-felon-before-desktop-1440.avif
 import ffBefore1440Webp from '../assets/img/fifty-felon-before-desktop-1440.webp';
 import ffMobileAvif from '../assets/img/fifty-felon-after-mobile-390.avif';
 import ffMobileWebp from '../assets/img/fifty-felon-after-mobile-390.webp';
+import ffMobileBeforeAvif from '../assets/img/fifty-felon-before-mobile-390.avif';
+import ffMobileBeforeWebp from '../assets/img/fifty-felon-before-mobile-390.webp';
 
 export interface ResponsiveImage {
   avif: string; // srcset
@@ -35,7 +37,11 @@ export interface Project {
   year: string;
   /** Shown as a small label, e.g. "Live" or "Preview — launching soon". */
   publication: string;
+  /** One sentence explaining the label, e.g. why a preview link exists before launch. */
+  publicationNote?: string;
   summary: string;
+  /** Plain-language story for business owners. */
+  story?: { need: string; change: string; result: string };
   services: string[];
   stack: string[];
   url?: string;
@@ -45,6 +51,8 @@ export interface Project {
     mobile?: ResponsiveImage;
     /** Previous website, for the before/after comparison. Same aspect ratio as `desktop`. */
     before?: ResponsiveImage;
+    /** Previous website on a phone. Same aspect ratio as `mobile`. Used for the mobile toggle. */
+    mobileBefore?: ResponsiveImage;
   };
   caseStudy?: { heading: string; body: string }[];
 }
@@ -59,6 +67,15 @@ export const projects: Project[] = [
     location: 'Cologne, Germany',
     year: '2026',
     publication: 'Preview — launching soon',
+    publicationNote:
+      'The new site is finished and running as a preview while the studio signs off its final texts and images. It moves to their own domain at launch.',
+    story: {
+      need: 'The old site opened with a long, generic headline and a booking button. The studio’s attitude, its nine artists and their work were hard to find.',
+      change:
+        'I rebuilt it around the work itself: a bold, tattoo-first look, a gallery, a page for every artist, a guide to styles and an FAQ that answers questions before they’re asked.',
+      result:
+        'A site that finally feels like the studio — and booking is always one tap away, by WhatsApp, Instagram or phone.',
+    },
     summary:
       'A full redesign for a nine-artist tattoo studio in Cologne’s Südstadt — built to put the studio’s attitude, its artists and their work first, and to make booking a session effortless.',
     services: ['Website redesign', 'UI/UX design', 'Web development'],
@@ -89,6 +106,14 @@ export const projects: Project[] = [
         width: 1440,
         height: 845,
         alt: 'The studio’s previous homepage: a long text headline and a booking button on a plain black background.',
+      },
+      mobileBefore: {
+        avif: `${ffMobileBeforeAvif} 390w`,
+        webp: `${ffMobileBeforeWebp} 390w`,
+        fallback: ffMobileBeforeWebp,
+        width: 390,
+        height: 822,
+        alt: 'The studio’s previous homepage on a phone.',
       },
     },
     caseStudy: [

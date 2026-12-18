@@ -2,10 +2,12 @@
 
 export const site = {
   name: 'Erik Beretity',
-  firstName: 'Erik',
-  role: 'IT engineer & independent web developer',
-  location: 'Szeged, Hungary',
-  coordinates: '46.25° N — 20.14° E',
+  nameLatin: ['Erik', 'Beretity'],
+  nameCyrillic: ['Ерик', 'Беретић'], // Serbian Cyrillic, shown on hover / with the script toggle
+  role: 'Independent designer & developer',
+  location: 'Based in Hungary',
+  reach: 'Working worldwide',
+  intro: 'I build distinctive websites for people who care about what they do.',
   url: 'https://www.beretityerik.com',
 
   // Current verified address. Switch to 'hello@beretityerik.com' once that mailbox works.
@@ -13,7 +15,7 @@ export const site = {
 
   availability: {
     show: true,
-    text: 'Available for selected freelance projects',
+    text: 'Available for selected projects',
   },
 
   // Leave a URL as '' to hide that link everywhere.

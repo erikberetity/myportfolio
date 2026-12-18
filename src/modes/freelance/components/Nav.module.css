@@ -1,79 +1,119 @@
 .nav {
+  --nav-fg: var(--ink);
+  --nav-bg: rgba(247, 246, 242, 0.88);
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 50;
-  transition: transform 0.6s var(--ease), background-color 0.4s var(--ease), border-color 0.4s;
-  border-bottom: 1px solid transparent;
+  color: var(--nav-fg);
+  transition: transform 0.7s var(--ease-out), color 0.4s var(--ease);
 }
 
-.scrolled {
-  background: rgba(247, 246, 242, 0.92);
-  backdrop-filter: saturate(1.2) blur(10px);
-  -webkit-backdrop-filter: saturate(1.2) blur(10px);
-  border-bottom-color: var(--line);
+.dark {
+  --nav-fg: var(--dark-ink);
+  --nav-bg: rgba(20, 20, 20, 0.82);
+}
+
+/* A soft wash only once the page has moved, so the hero stays clean. */
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease), background-color 0.4s var(--ease);
+}
+.scrolled::before {
+  opacity: 1;
 }
 
 .hidden {
-  transform: translateY(-100%);
+  transform: translateY(-105%);
 }
 
 .bar {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  height: 72px;
+  gap: 1.5rem;
+  height: var(--nav-h);
+  padding-inline: var(--gutter);
 }
 
 .brand {
   display: inline-flex;
-  align-items: center;
-  gap: 0.9rem;
+  padding: 0.25rem 0.25rem 0.25rem 0;
 }
 
-.brandName {
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  padding-left: 0.9rem;
-  border-left: 1px solid var(--line);
-}
-
-.desktop ul {
-  display: flex;
-  align-items: center;
-  gap: clamp(1.25rem, 2.4vw, 2.75rem);
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
-.talk {
+.status {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.6rem 1.1rem;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+  gap: 0.6rem;
+  margin-left: clamp(0.5rem, 3vw, 3rem);
+  opacity: 0.85;
 }
-.talk::before {
-  content: '';
-  width: 6px;
-  height: 6px;
+
+.pulse {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--accent);
+  flex: none;
 }
-.talk:hover {
-  background: var(--ink);
-  color: var(--bg);
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2.6s var(--ease) infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  80%, 100% { transform: scale(3.2); opacity: 0; }
+}
+
+.links ul {
+  display: flex;
+  gap: clamp(1.25rem, 2.6vw, 2.75rem);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.link {
+  position: relative;
+  padding-block: 0.4rem;
+}
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.15rem;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease);
+}
+.link:hover::after,
+.link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .toggle {
   display: none;
   align-items: center;
   gap: 0.75rem;
+  min-height: 44px;
   font-size: 0.9375rem;
   font-weight: 500;
-  padding: 0.5rem 0;
 }
 
 .burger {
@@ -106,81 +146,106 @@
   transform: rotate(-45deg);
 }
 
-/* ---------- Mobile sheet ---------- */
+/* ---------- Full-screen sheet (mobile) ---------- */
 
 .sheet {
   position: fixed;
-  inset: 72px 0 0 0;
-  background: var(--bg);
-  overflow-y: auto;
-  padding-block: 2rem 3rem;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--nav-h) + 4vh) var(--gutter) calc(2rem + env(safe-area-inset-bottom));
+  background: var(--dark);
+  color: var(--dark-ink);
+  animation: sheetIn 0.7s var(--ease-out);
 }
 .sheet[hidden] {
   display: none;
 }
-
-.sheet ul {
-  border-top: 1px solid var(--line);
+@keyframes sheetIn {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
 }
 
-.sheet li {
-  border-bottom: 1px solid var(--line);
+.open {
+  color: var(--dark-ink);
+}
+.open::before {
   opacity: 0;
-  transform: translateY(16px);
-  animation: sheetIn 0.7s var(--ease) forwards;
-  animation-delay: calc(var(--i) * 70ms + 60ms);
 }
 
-.sheet li a {
+.sheetLinks li {
+  overflow: hidden;
+}
+.sheetLinks a {
   display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 1.1rem 0;
-  font-size: clamp(2.25rem, 9vw, 3.5rem);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: clamp(3.75rem, 19vw, 7rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  padding-block: 0.05em;
+  transform: translateY(105%);
+  animation: rise 0.9s var(--ease-out) forwards;
+  animation-delay: calc(var(--i) * 70ms + 150ms);
+}
+.sheetLinks a:active,
+.sheetLinks a:hover {
+  color: var(--accent);
+}
+@keyframes rise {
+  to { transform: none; }
 }
 
 .sheetIndex {
-  font-size: var(--fs-small);
-  font-weight: 500;
-  color: var(--accent-ink);
+  margin-top: 0.9em;
+  font-size: 0.75rem;
+  color: var(--dark-muted);
   letter-spacing: 0.04em;
-  min-width: 2ch;
 }
 
-.sheetMeta {
+.sheetFoot {
+  display: grid;
+  gap: 1rem;
+  opacity: 0;
+  animation: fade 0.8s var(--ease) 0.45s forwards;
+}
+.sheetEmail {
+  font-size: clamp(1.25rem, 5.5vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+.sheetSocials {
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-top: 2.5rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-weight: 500;
+}
+.sheetSocials a {
+  display: inline-block;
+  padding-block: 0.6rem;
+}
+@keyframes fade {
+  to { opacity: 1; }
 }
 
-@keyframes sheetIn {
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (max-width: 860px) {
-  .desktop {
+@media (max-width: 760px) {
+  .links {
     display: none;
   }
   .toggle {
     display: inline-flex;
   }
-  .open {
-    background: var(--bg);
-    border-bottom-color: var(--line);
-  }
-}
-
-@media (max-width: 420px) {
-  .brandName {
+  .status {
     display: none;
+  }
+  .bar {
+    grid-template-columns: 1fr auto;
   }
 }

@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@fontsource/cormorant-garamond": "^5.3.1",
-    "@fontsource/manrope": "^5.3.2",
+    "@fontsource-variable/geologica": "^5.3.1",
+    "@fontsource/geist-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@headlessui/react": "^1.7.18",
     "@heroicons/react": "^2.1.1",
     "@testing-library/jest-dom": "^5.17.0",
@@ -27,7 +28,8 @@
     "build": "node scripts/portfolio-mode.js build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "images": "node scripts/optimize-images.js"
+    "images": "node scripts/optimize-images.js",
+    "cutout": "node scripts/cutout-portrait.js"
   },
   "eslintConfig": {
     "extends": [

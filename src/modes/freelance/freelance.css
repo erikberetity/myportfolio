@@ -4,32 +4,37 @@
    ========================================================================== */
 
 :root {
-  /* Palette (secondary/accent text tones adjusted for WCAG AA on the light background) */
-  --bg: #f7f6f2;
-  --ink: #181818;
-  --muted: #6b6b6b; /* 4.9:1 on --bg  (brand #888 is 3.3:1 — used on dark only) */
-  --line: rgba(24, 24, 24, 0.14);
-  --accent: #f05223; /* decorative + large text */
+  /* Palette */
+  --bg: #f7f6f2; /* warm ivory */
+  --ink: #151515; /* near black */
+  --charcoal: #242424;
+  --muted: #666561; /* 5.2:1 on --bg */
+  --line: rgba(21, 21, 21, 0.14);
+  --accent: #f05223; /* signature — used sparingly */
   --accent-ink: #c23a12; /* small accent text on light: 5.0:1 */
-  --dark: #151515;
+  --dark: #141414; /* matches the portrait's black shirt */
   --dark-ink: #f7f6f2;
-  --dark-muted: #9a9a9a; /* 6.6:1 on --dark */
+  --dark-muted: #9c9a94; /* 6.7:1 on --dark */
   --dark-line: rgba(247, 246, 242, 0.14);
 
-  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Geologica Variable', 'Geologica', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --fs-display: clamp(2.6rem, 1.15rem + 6.2vw, 7.25rem);
-  --fs-h2: clamp(2.2rem, 1.3rem + 3.8vw, 5.25rem);
+  --fs-h2: clamp(2.4rem, 1.2rem + 5vw, 6.5rem);
   --fs-h3: clamp(1.5rem, 1.15rem + 1.3vw, 2.4rem);
   --fs-lead: clamp(1.0625rem, 0.97rem + 0.4vw, 1.3125rem);
   --fs-body: 1rem;
   --fs-small: 0.8125rem;
+  --fs-mono: 0.75rem;
 
-  --gutter: clamp(20px, 4.2vw, 64px);
-  --max: 1520px;
-  --section: clamp(96px, 7rem + 6vw, 220px);
+  --nav-h: 64px;
+  --gutter: clamp(16px, 2.2vw, 36px);
+  --max: 1600px;
+  --section: clamp(72px, 4rem + 5vw, 160px);
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *,
@@ -52,7 +57,7 @@ body {
   font-family: var(--sans);
   font-size: var(--fs-body);
   line-height: 1.6;
-  font-feature-settings: 'ss01';
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -96,6 +101,14 @@ ol {
 }
 
 /* ---------- Shared helpers ---------- */
+
+/* Small monospaced editorial detail */
+.fl-mono {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
 
 .fl-container {
   width: 100%;

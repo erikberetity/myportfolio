@@ -1,120 +1,177 @@
-import React, { useState } from 'react';
-import { Arrow, Picture } from './Bits';
+import React, { useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { Arrow, MagneticLink, Picture } from './Bits';
 import type { Project } from '../data/projects';
 import styles from './Work.module.css';
 
-const BeforeAfter: React.FC<{ project: Project }> = ({ project }) => {
+/** Desktop: drag/keyboard slider. */
+const CompareSlider: React.FC<{ project: Project }> = ({ project }) => {
   const [pos, setPos] = useState(50);
   const { before, desktop } = project.images;
   if (!before) return null;
-
   return (
-    <figure className={styles.compare}>
-      <div className={styles.compareStage} style={{ ['--pos' as string]: `${pos}%` }}>
-        <Picture image={before} sizes="(max-width: 860px) 100vw, 70vw" className={styles.compareImg} />
-        <div className={styles.compareAfter} aria-hidden="true">
-          <Picture image={desktop} sizes="(max-width: 860px) 100vw, 70vw" className={styles.compareImg} />
+    <figure className={styles.slider}>
+      <div className={styles.sliderStage} style={{ ['--pos' as string]: `${pos}%` }}>
+        <Picture image={before} sizes="(max-width: 1600px) 94vw, 1500px" className={styles.fill} draggable={false} />
+        <div className={styles.sliderAfter} aria-hidden="true">
+          <Picture image={desktop} sizes="(max-width: 1600px) 94vw, 1500px" className={styles.fill} draggable={false} />
         </div>
-        <span className={styles.compareHandle} aria-hidden="true">
-          <span>‹ ›</span>
+        <span className={styles.handle} aria-hidden="true">
+          <span className={styles.knob}>
+            <Arrow direction="right" />
+          </span>
         </span>
-        <span className={`${styles.compareTag} ${styles.tagAfter}`}>After</span>
-        <span className={`${styles.compareTag} ${styles.tagBefore}`}>Before</span>
+        <span className={`fl-mono ${styles.tag} ${styles.tagBefore}`}>Before</span>
+        <span className={`fl-mono ${styles.tag} ${styles.tagAfter}`}>After</span>
         <input
           type="range"
           min={0}
           max={100}
+          step={1}
           value={pos}
           onChange={(e) => setPos(Number(e.target.value))}
-          className={styles.compareRange}
-          aria-label={`Compare the old and new ${project.client} websites`}
-          aria-valuetext={`${pos}% new design`}
+          className={styles.range}
+          aria-label={`Compare the old and new ${project.client} homepage`}
+          aria-valuetext={`${100 - pos}% of the new design visible`}
         />
       </div>
-      <figcaption className={styles.compareCaption}>Before &amp; after — drag to compare</figcaption>
+      <figcaption className="fl-mono">Drag to compare — old site left, new site right</figcaption>
     </figure>
   );
 };
 
-const ProjectShowcase: React.FC<{ project: Project; index: number }> = ({ project, index }) => {
-  const meta: [string, React.ReactNode][] = [
+/** Phones: a simple Before / After toggle on the phone screenshots. */
+const CompareToggle: React.FC<{ project: Project }> = ({ project }) => {
+  const [after, setAfter] = useState(true);
+  const { mobileBefore, mobile } = project.images;
+  if (!mobileBefore || !mobile) return null;
+  return (
+    <figure className={styles.toggle}>
+      <div className={styles.toggleButtons} role="group" aria-label="Compare the old and new site">
+        <button type="button" aria-pressed={!after} onClick={() => setAfter(false)}>
+          Before
+        </button>
+        <button type="button" aria-pressed={after} onClick={() => setAfter(true)}>
+          After
+        </button>
+      </div>
+      <div className={styles.toggleStage}>
+        <Picture image={mobileBefore} sizes="78vw" className={`${styles.toggleImg} ${after ? '' : styles.shown}`} />
+        <Picture image={mobile} sizes="78vw" className={`${styles.toggleImg} ${after ? styles.shown : ''}`} />
+      </div>
+    </figure>
+  );
+};
+
+const Flagship: React.FC<{ project: Project }> = ({ project }) => {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: stageRef, offset: ['start end', 'end start'] });
+  const scale = useTransform(scrollYProgress, [0, 0.45], [reduce ? 1 : 0.9, 1]);
+  const radius = useTransform(scrollYProgress, [0, 0.45], [reduce ? 4 : 18, 4]);
+  const phoneY = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['18%', '-14%']);
+
+  const facts: [string, string][] = [
     ['Client', project.client],
     ['Industry', project.industry],
-    ...(project.location ? [['Location', project.location] as [string, React.ReactNode]] : []),
+    ...(project.location ? [['Location', project.location] as [string, string]] : []),
     ['Year', project.year],
     ['Services', project.services.join(', ')],
     ['Built with', project.stack.join(', ')],
   ];
 
   return (
-    <article className={styles.project} aria-labelledby={`project-${project.slug}`}>
-      <header className={styles.projectHead} data-reveal>
-        <span className={styles.projectIndex}>{String(index + 1).padStart(2, '0')}</span>
-        <h3 id={`project-${project.slug}`} className={styles.projectTitle}>
+    <article className={styles.project} aria-labelledby={`p-${project.slug}`}>
+      <header className={styles.projectHead}>
+        <p className="fl-mono" data-reveal>
+          {project.industry} — {project.location}
+        </p>
+        <h3 id={`p-${project.slug}`} className={styles.projectTitle} data-reveal style={{ ['--d' as string]: 1 }}>
           {project.title}
         </h3>
-        <span className={styles.status}>
-          {project.status === 'draft' ? 'Draft — hidden in production' : project.publication}
-        </span>
+        <p className={styles.summary} data-reveal style={{ ['--d' as string]: 2 }}>
+          {project.summary}
+        </p>
       </header>
 
-      <div className={styles.media}>
-        <a
+      <div ref={stageRef} className={styles.stage}>
+        <motion.a
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={styles.desktopShot}
-          data-reveal="image"
-          aria-label={`${project.urlLabel ?? 'Visit'} — ${project.title} (opens in a new tab)`}
-          tabIndex={project.url ? 0 : -1}
+          className={styles.screen}
+          style={{ scale, borderRadius: radius }}
+          aria-label={`${project.title} — open the live preview (new tab)`}
         >
-          <Picture image={project.images.desktop} sizes="(max-width: 860px) 100vw, 72vw" />
-        </a>
+          <Picture image={project.images.desktop} sizes="(max-width: 1600px) 96vw, 1560px" />
+        </motion.a>
         {project.images.mobile && (
-          <div className={styles.phone} data-reveal style={{ ['--d' as string]: 3 }}>
-            <Picture image={project.images.mobile} sizes="(max-width: 860px) 42vw, 18vw" />
-          </div>
+          <motion.div className={styles.phone} style={{ y: phoneY }}>
+            <Picture image={project.images.mobile} sizes="(max-width: 760px) 40vw, 300px" />
+          </motion.div>
         )}
       </div>
 
-      <div className={styles.body}>
-        <p className={styles.summary} data-reveal>
-          {project.summary}
-        </p>
-
-        <dl className={styles.meta} data-reveal style={{ ['--d' as string]: 1 }}>
-          {meta.map(([k, v]) => (
-            <div key={k}>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
+      {project.story && (
+        <div className={styles.story}>
+          {(
+            [
+              ['The need', project.story.need],
+              ['What I changed', project.story.change],
+              ['The result', project.story.result],
+            ] as const
+          ).map(([label, text], i) => (
+            <div key={label} data-reveal style={{ ['--d' as string]: i }}>
+              <h4 className="fl-mono">{label}</h4>
+              <p>{text}</p>
             </div>
           ))}
-        </dl>
+        </div>
+      )}
 
+      <div className={styles.previewRow} data-reveal>
         {project.url && (
-          <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.visit}>
-            <span className="fl-link fl-link--always">{project.urlLabel ?? 'Visit the website'}</span>
-            <Arrow direction="out" />
+          <MagneticLink href={project.url} target="_blank" rel="noopener noreferrer" className={styles.previewLink}>
+            {project.urlLabel ?? 'Visit the website'} <Arrow direction="out" />
             <span className="fl-sr-only">(opens in a new tab)</span>
-          </a>
+          </MagneticLink>
         )}
+        <p className={styles.previewNote}>
+          <span className={`fl-mono ${styles.status}`}>
+            {project.status === 'draft' ? 'Draft — hidden in production' : project.publication}
+          </span>
+          {project.publicationNote}
+        </p>
       </div>
 
-      <BeforeAfter project={project} />
+      <div className={styles.compare}>
+        <CompareSlider project={project} />
+        <CompareToggle project={project} />
+      </div>
 
       {project.caseStudy && (
         <details className={styles.case}>
           <summary>
-            <span>Read the case study</span>
+            <span>Full case study</span>
             <span className={styles.plus} aria-hidden="true" />
           </summary>
           <div className={styles.caseBody}>
-            {project.caseStudy.map((s) => (
-              <section key={s.heading}>
-                <h4>{s.heading}</h4>
-                <p>{s.body}</p>
-              </section>
-            ))}
+            <dl className={styles.facts}>
+              {facts.map(([k, v]) => (
+                <div key={k}>
+                  <dt className="fl-mono">{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className={styles.caseText}>
+              {project.caseStudy.map((s) => (
+                <section key={s.heading}>
+                  <h4>{s.heading}</h4>
+                  <p>{s.body}</p>
+                </section>
+              ))}
+            </div>
           </div>
         </details>
       )}
@@ -123,18 +180,19 @@ const ProjectShowcase: React.FC<{ project: Project; index: number }> = ({ projec
 };
 
 const Work: React.FC<{ projects: Project[] }> = ({ projects }) => (
-  <section id="work" className={styles.work} aria-labelledby="work-title">
+  <section id="work" className={`fl-dark ${styles.work}`} aria-labelledby="work-title" data-nav="dark">
     <div className="fl-container">
       <div className={styles.head}>
-        <span className="fl-label" data-reveal>
-          <b>(01)</b> Selected work
-        </span>
-        <h2 id="work-title" className="fl-h2" data-reveal style={{ ['--d' as string]: 1 }}>
-          Recent <span className="fl-em">projects</span>
+        <h2 id="work-title" className={styles.title} data-reveal>
+          Selected <br />
+          work
         </h2>
+        <p className={`fl-mono ${styles.headNote}`} data-reveal style={{ ['--d' as string]: 1 }}>
+          {projects.length === 1 ? 'Flagship project' : `${projects.length} projects`} — {projects[0]?.year}
+        </p>
       </div>
-      {projects.map((p, i) => (
-        <ProjectShowcase key={p.slug} project={p} index={i} />
+      {projects.map((p) => (
+        <Flagship key={p.slug} project={p} />
       ))}
     </div>
   </section>

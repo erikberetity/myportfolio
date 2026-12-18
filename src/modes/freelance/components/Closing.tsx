@@ -17,7 +17,7 @@ export const Contact: React.FC<{ index: string }> = ({ index }) => {
   };
 
   return (
-    <section id="contact" className={`fl-dark ${styles.contact}`} aria-labelledby="contact-title">
+    <section id="contact" className={`fl-dark ${styles.contact}`} aria-labelledby="contact-title" data-nav="dark">
       <div className="fl-container">
         <span className="fl-label" data-reveal>
           <b>({index})</b> Let’s talk
@@ -62,10 +62,10 @@ export const Contact: React.FC<{ index: string }> = ({ index }) => {
 };
 
 export const Footer: React.FC = () => (
-  <footer className={`fl-dark ${styles.footer}`}>
+  <footer className={`fl-dark ${styles.footer}`} data-nav="dark">
     <div className={`fl-container ${styles.footerInner}`}>
       <a href="#top" className={styles.bigMark} aria-label="Б. Back to top">
-        <Monogram size="lg" />
+        <Monogram className={styles.bigMarkGlyph} />
       </a>
 
       <div className={styles.footerRow}>
