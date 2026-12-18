@@ -71,7 +71,7 @@ export const projects: Project[] = [
         webp: `${ffDesktop800Webp} 800w, ${ffDesktop1440Webp} 1440w`,
         fallback: ffDesktop1440Webp,
         width: 1440,
-        height: 870,
+        height: 845,
         alt: 'Fifty Felon Tattoo homepage: the headline “Gegen die Industrialisierung des Tätowierens.” over a photo of an artist at work.',
       },
       mobile: {
@@ -87,7 +87,7 @@ export const projects: Project[] = [
         webp: `${ffBefore800Webp} 800w, ${ffBefore1440Webp} 1440w`,
         fallback: ffBefore1440Webp,
         width: 1440,
-        height: 870,
+        height: 845,
         alt: 'The studio’s previous homepage: a long text headline and a booking button on a plain black background.',
       },
     },

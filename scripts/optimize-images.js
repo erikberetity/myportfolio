@@ -27,13 +27,13 @@ const images = [
   {
     name: 'fifty-felon-after-desktop',
     input: src('projects/fifty-felon/after-desktop.png'),
-    crop: { left: 0, top: 30, width: 1440, height: 870 }, // drop the preview notice bar
+    crop: { left: 0, top: 30, width: 1440, height: 845 }, // drop the preview notice bar
     widths: [800, 1440],
   },
   {
     name: 'fifty-felon-before-desktop',
     input: src('projects/fifty-felon/before-desktop.png'),
-    crop: { left: 0, top: 0, width: 1440, height: 870 },
+    crop: { left: 0, top: 0, width: 1440, height: 845 },
     widths: [800, 1440],
   },
   {
