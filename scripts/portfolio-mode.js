@@ -2,8 +2,8 @@
 /**
  * Runs react-scripts with the portfolio mode resolved from PORTFOLIO_MODE.
  *
- *   PORTFOLIO_MODE=original  (default — also used when the variable is missing or invalid)
- *   PORTFOLIO_MODE=freelance
+ *   PORTFOLIO_MODE=freelance (default since go-live — also used when the variable is missing or invalid)
+ *   PORTFOLIO_MODE=original  (the pre-redesign portfolio)
  *
  * Usage: node scripts/portfolio-mode.js <start|build>
  *
@@ -16,7 +16,7 @@ const fs = require('fs');
 const path = require('path');
 
 const MODES = ['original', 'freelance'];
-const DEFAULT_MODE = 'original';
+const DEFAULT_MODE = 'freelance';
 const SITE_URL = 'https://www.beretityerik.com';
 
 const command = process.argv[2];

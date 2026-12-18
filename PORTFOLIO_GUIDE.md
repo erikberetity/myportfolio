@@ -48,8 +48,8 @@ so the original's CSS output is byte-identical to the pre-redesign production bu
 
 ```bash
 npm install
-npm start                               # original mode (default)
-PORTFOLIO_MODE=freelance npm start      # freelance mode
+npm start                               # freelance mode (default)
+PORTFOLIO_MODE=original npm start       # original (pre-redesign) mode
 npm run build                           # production build (original)
 PORTFOLIO_MODE=freelance npm run build  # production build (freelance)
 ```
@@ -64,10 +64,10 @@ Production builds never include drafts.
    Choose the environment: **Production**, **Preview**, or both.
 3. **Deployments** → latest deployment → **⋯ → Redeploy**. Environment variables only apply to new builds.
 
-Tip: set `PORTFOLIO_MODE=freelance` for **Preview** only. Branch previews then show the freelance
-site while production keeps showing the original until you change the Production value.
+Since go-live the default (no variable set) is `freelance`.
 
-To switch back, change the value to `original` (or delete the variable) and redeploy.
+To show the original portfolio again, set `PORTFOLIO_MODE=original` for **Production** and redeploy.
+Delete the variable (or set it to `freelance`) to return to the new site.
 
 ## 4. Restoring the original portfolio from Git
 
@@ -132,10 +132,8 @@ Vercel builds with `npm run build` (pinned in `vercel.json`) and serves `build/`
 - Pushing or merging to `main` updates **production**.
 - The mode for each environment comes from `PORTFOLIO_MODE` (see section 3).
 
-Recommended go-live order:
-1. Push `freelance-redesign`, set `PORTFOLIO_MODE=freelance` for Preview, and review the preview URL.
-2. Merge into `main`. Production still shows the original, because its mode is unset (= original).
-3. When ready, set `PORTFOLIO_MODE=freelance` for Production and redeploy.
+The freelance site went live by merging `freelance-redesign` into `main` with the default mode set
+to `freelance`. Work on future changes in a branch, check its Preview URL, then merge into `main`.
 
 ## 8. Backup & rollback checklist
 
