@@ -1,0 +1,343 @@
+.work {
+  padding-block: var(--section);
+}
+
+.head {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: clamp(3rem, 6vw, 6rem);
+}
+
+/* ---------- Project ---------- */
+
+.project + .project {
+  margin-top: var(--section);
+}
+
+.projectHead {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.projectIndex {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--accent-ink);
+}
+
+.projectTitle {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.status {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  white-space: nowrap;
+}
+
+/* ---------- Media: desktop + overlapping phone ---------- */
+
+.media {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+}
+
+.desktopShot {
+  grid-column: 1 / span 10;
+  grid-row: 1;
+  overflow: hidden;
+  background: var(--dark);
+  border-radius: 4px;
+}
+.desktopShot img {
+  width: 100%;
+  transition: transform 1.4s var(--ease);
+}
+.desktopShot:hover img {
+  transform: scale(1.03);
+}
+
+.phone {
+  position: relative;
+  z-index: 2;
+  grid-column: 10 / span 3;
+  grid-row: 1;
+  align-self: end;
+  margin-bottom: -12%;
+  border: 6px solid var(--ink);
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: 0 30px 60px -30px rgba(24, 24, 24, 0.45);
+}
+
+/* ---------- Text body ---------- */
+
+.body {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  row-gap: 2rem;
+  margin-top: clamp(4rem, 9vw, 8rem);
+}
+
+.summary {
+  grid-column: 1 / span 6;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.meta {
+  grid-column: 8 / span 5;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 2rem;
+  font-size: 0.9375rem;
+}
+.meta dt {
+  font-size: var(--fs-small);
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.meta dd {
+  font-weight: 500;
+}
+
+.visit {
+  grid-column: 1 / span 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  justify-self: start;
+}
+
+/* ---------- Before / after ---------- */
+
+.compare {
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+
+.compareStage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--dark);
+  user-select: none;
+}
+
+.compareImg img {
+  width: 100%;
+}
+
+.compareAfter {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--pos));
+}
+
+.compareHandle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 1px;
+  background: var(--bg);
+  pointer-events: none;
+}
+.compareHandle span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  transition: transform 0.4s var(--ease), background-color 0.3s;
+}
+.compareStage:hover .compareHandle span {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--accent);
+}
+
+.compareTag {
+  position: absolute;
+  top: 1rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 999px;
+  pointer-events: none;
+}
+.tagBefore {
+  left: 1rem;
+}
+.tagAfter {
+  right: 1rem;
+}
+
+.compareRange {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+}
+.compareRange:focus-visible + * {
+  outline: none;
+}
+.compareStage:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.compareCaption {
+  margin-top: 0.9rem;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+/* ---------- Case study ---------- */
+
+.case {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.case summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 1.6rem;
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  list-style: none;
+}
+.case summary::-webkit-details-marker {
+  display: none;
+}
+.case summary:hover .plus {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.plus {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.plus::before,
+.plus::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1.5px;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+  transition: transform 0.45s var(--ease);
+}
+.plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.case[open] .plus::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.caseBody {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  padding-bottom: 2.5rem;
+  animation: caseIn 0.6s var(--ease);
+}
+.caseBody h4 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  margin-bottom: 0.6rem;
+}
+.caseBody p {
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+@keyframes caseIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 860px) {
+  .projectHead {
+    grid-template-columns: auto 1fr;
+  }
+  .status {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .desktopShot {
+    grid-column: 1 / -1;
+  }
+  .phone {
+    grid-column: 9 / -1;
+    grid-row: 2;
+    margin-top: -30%;
+    margin-bottom: 0;
+    border-width: 4px;
+    border-radius: 20px;
+  }
+  .body {
+    margin-top: 2.5rem;
+  }
+  .summary,
+  .meta,
+  .visit {
+    grid-column: 1 / -1;
+  }
+  .caseBody {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .phone {
+    grid-column: 7 / -1;
+  }
+}

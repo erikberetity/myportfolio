@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./src/**/*.{js,jsx,ts,tsx}",
+    "./src/modes/original/**/*.{js,jsx,ts,tsx}", // original mode only — keeps its CSS output unchanged
   ],
   darkMode: 'class',
   theme: {
