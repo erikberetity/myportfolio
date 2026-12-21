@@ -13,6 +13,8 @@ export const site = {
   // Current verified address. Switch to 'hello@beretityerik.com' once that mailbox works.
   email: 'bereticerik@gmail.com',
 
+  /** Show the Selected Work section (Fifty Felon). Hidden for now; the Playground sits there instead. */
+  showWork: false,
   availability: {
     show: true,
     text: 'Available for selected projects',

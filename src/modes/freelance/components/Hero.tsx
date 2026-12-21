@@ -105,8 +105,8 @@ const Hero: React.FC<{ hasWork: boolean }> = ({ hasWork }) => {
         <p className={styles.role}>{site.role}.</p>
         <p className={styles.intro}>{site.intro}</p>
         <div className={styles.ctas}>
-          <MagneticLink href={hasWork ? '#work' : '#about'} className={styles.cta}>
-            {hasWork ? 'See the work' : 'About me'} <Arrow direction="down" />
+          <MagneticLink href={hasWork ? '#work' : '#playground'} className={styles.cta}>
+            {hasWork ? 'See the work' : 'Try the playground'} <Arrow direction="down" />
           </MagneticLink>
           <MagneticLink href="#contact" className={styles.cta}>
             Get in touch <Arrow />
@@ -136,8 +136,10 @@ const Hero: React.FC<{ hasWork: boolean }> = ({ hasWork }) => {
         </button>
       </div>
 
-      {hasWork && (
+      {hasWork ? (
         <RotatingBadge text="Scroll to selected work" href="#work" label="Scroll to selected work" className={styles.badge} />
+      ) : (
+        <RotatingBadge text="Scroll to the playground" href="#playground" label="Scroll to the playground" className={styles.badge} />
       )}
     </section>
   );

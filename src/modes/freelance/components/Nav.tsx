@@ -12,7 +12,7 @@ const Nav: React.FC<{ hasWork: boolean }> = ({ hasWork }) => {
   const sheetRef = useRef<HTMLDivElement>(null);
 
   const links = [
-    ...(hasWork ? [{ label: 'Work', href: '#work' }] : []),
+    hasWork ? { label: 'Work', href: '#work' } : { label: 'Playground', href: '#playground' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ];
