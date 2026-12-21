@@ -3,17 +3,17 @@ import type { ResponsiveImage } from './projects';
 
 export const about = {
   title: 'Hey, I’m Erik.',
-  lead: 'I studied Computer Science Operational Engineering at the University of Szeged and graduated in January 2025.',
+  lead: 'I studied computer science and work as an IT engineer, looking after enterprise infrastructure.',
   paragraphs: [
-    'Since May 2025 I’ve been a Junior IT Engineer at Continental ContiTech, supporting manufacturing sites around the world — Windows servers, Active Directory, networking, virtualisation and the rest of the enterprise infrastructure behind them.',
-    'I also come from a software development background — React, TypeScript, Python, Java and databases — and alongside my job I take on a handful of freelance web projects each year.',
-    'Next, I want to go deeper into networking, automation and cloud infrastructure.',
+    'Day to day that means servers, networks, virtualisation and keeping systems running for teams in different countries.',
+    'I also have a background in software development, and alongside my job I take on a handful of freelance web projects each year.',
+    'Next, I want to go deeper into networking, automation and cloud.',
     'Away from the screen, you’ll usually find me playing tennis, climbing or planning my next trip.',
   ],
-  milestones: [
-    { when: 'Since May 2025', what: 'Junior IT Engineer', where: 'Continental ContiTech' },
-    { when: 'January 2025', what: 'Computer Science Operational Engineering', where: 'University of Szeged' },
-    { when: 'Alongside', what: 'Freelance web design & development', where: 'Independent' },
+  focus: [
+    { label: 'Day job', title: 'IT infrastructure', detail: 'Servers, networks, virtualisation' },
+    { label: 'Background', title: 'Software development', detail: 'React, TypeScript, Python' },
+    { label: 'On the side', title: 'Web design & development', detail: 'For people and small businesses' },
   ],
 };
 

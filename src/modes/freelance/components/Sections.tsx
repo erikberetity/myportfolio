@@ -32,15 +32,15 @@ export const About: React.FC = () => (
 
       <PhotoStack />
 
-      <ol className={styles.milestones} aria-label="Career so far">
-        {about.milestones.map((m, i) => (
-          <li key={m.what} data-reveal style={{ ['--d' as string]: i + 2 }}>
-            <span className="fl-mono">{m.when}</span>
-            <strong>{m.what}</strong>
-            <span>{m.where}</span>
+      <ul className={styles.milestones} aria-label="What I work with">
+        {about.focus.map((f, i) => (
+          <li key={f.title} data-reveal style={{ ['--d' as string]: i + 2 }}>
+            <span className="fl-mono">{f.label}</span>
+            <strong>{f.title}</strong>
+            <span>{f.detail}</span>
           </li>
         ))}
-      </ol>
+      </ul>
 
       <div className={styles.aboutCopy}>
         <p className={styles.aboutLead} data-reveal>
