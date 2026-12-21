@@ -41,13 +41,27 @@ const Nav: React.FC<{ hasWork: boolean }> = ({ hasWork }) => {
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-nav]'));
     if (!('IntersectionObserver' in window) || !sections.length) return;
+    // Keep a live record of which sections touch the top band, and follow the one that covers
+    // most of it. Reacting only to "entered" events left the theme stuck when a 1px sliver of
+    // the previous section stayed in the band after an anchor jump.
+    const covering = new Map<Element, number>();
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) setTheme((e.target as HTMLElement).dataset.nav === 'dark' ? 'dark' : 'light');
+          if (e.isIntersecting) covering.set(e.target, e.intersectionRect.height);
+          else covering.delete(e.target);
         });
+        let best: Element | null = null;
+        let bestH = -1;
+        covering.forEach((h, el) => {
+          if (h > bestH) {
+            best = el;
+            bestH = h;
+          }
+        });
+        if (best) setTheme((best as HTMLElement).dataset.nav === 'dark' ? 'dark' : 'light');
       },
-      { rootMargin: '0px 0px -96% 0px' }
+      { rootMargin: '0px 0px -96% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] }
     );
     sections.forEach((s) => io.observe(s));
     return () => io.disconnect();

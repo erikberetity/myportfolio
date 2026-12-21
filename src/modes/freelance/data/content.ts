@@ -3,11 +3,17 @@ import type { ResponsiveImage } from './projects';
 
 export const about = {
   title: 'Hey, I’m Erik.',
-  lead: 'I’m originally from Serbia and currently based in Szeged, Hungary.',
+  lead: 'I studied Computer Science Operational Engineering at the University of Szeged and graduated in January 2025.',
   paragraphs: [
-    'During the day, I work as an IT engineer. Outside of that, I take on a handful of web design and development projects each year, working directly with people and businesses whose ideas I find interesting.',
-    'I enjoy the process of taking something that already exists and giving it a completely new life.',
-    'Outside of work, you’ll usually find me playing tennis, climbing or planning my next trip.',
+    'Since May 2025 I’ve been a Junior IT Engineer at Continental ContiTech, supporting manufacturing sites around the world — Windows servers, Active Directory, networking, virtualisation and the rest of the enterprise infrastructure behind them.',
+    'I also come from a software development background — React, TypeScript, Python, Java and databases — and alongside my job I take on a handful of freelance web projects each year.',
+    'Next, I want to go deeper into networking, automation and cloud infrastructure.',
+    'Away from the screen, you’ll usually find me playing tennis, climbing or planning my next trip.',
+  ],
+  milestones: [
+    { when: 'Since May 2025', what: 'Junior IT Engineer', where: 'Continental ContiTech' },
+    { when: 'January 2025', what: 'Computer Science Operational Engineering', where: 'University of Szeged' },
+    { when: 'Alongside', what: 'Freelance web design & development', where: 'Independent' },
   ],
 };
 

@@ -32,6 +32,16 @@ export const About: React.FC = () => (
 
       <PhotoStack />
 
+      <ol className={styles.milestones} aria-label="Career so far">
+        {about.milestones.map((m, i) => (
+          <li key={m.what} data-reveal style={{ ['--d' as string]: i + 2 }}>
+            <span className="fl-mono">{m.when}</span>
+            <strong>{m.what}</strong>
+            <span>{m.where}</span>
+          </li>
+        ))}
+      </ol>
+
       <div className={styles.aboutCopy}>
         <p className={styles.aboutLead} data-reveal>
           {about.lead}
@@ -41,7 +51,7 @@ export const About: React.FC = () => (
             {p}
           </p>
         ))}
-        <p className={styles.signature} data-reveal style={{ ['--d' as string]: 4 }}>
+        <p className={styles.signature} data-reveal style={{ ['--d' as string]: 5 }}>
           <span aria-hidden="true">Ерик</span>
           <span className="fl-sr-only">Erik</span>
         </p>

@@ -28,6 +28,7 @@
 
 .aboutCopy {
   grid-column: 8 / span 5;
+  grid-row: 1 / span 2;
   display: grid;
   gap: 1.1rem;
   color: var(--muted);
@@ -44,6 +45,56 @@
   line-height: 1.22;
   letter-spacing: -0.025em;
   margin-bottom: 0.4rem;
+}
+
+.milestones {
+  grid-column: 1 / span 5;
+  grid-row: 2;
+  align-self: end;
+  display: grid;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.milestones li {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  row-gap: 0.15rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.35;
+}
+.milestones .fl-mono {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  padding-top: 0.2rem;
+  color: var(--accent-ink);
+}
+.milestones strong {
+  grid-column: 2;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+}
+.milestones span:last-child {
+  grid-column: 2;
+  font-size: 0.9375rem;
+}
+@media (max-width: 520px) {
+  .milestones li {
+    grid-template-columns: 1fr;
+  }
+  .milestones .fl-mono,
+  .milestones strong,
+  .milestones span:last-child {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .milestones .fl-mono {
+    padding-top: 0;
+    margin-bottom: 0.2rem;
+  }
 }
 
 .signature {
@@ -67,6 +118,10 @@
 }
 .withPhotos .aboutCopy {
   grid-row: 2;
+}
+.withPhotos .milestones {
+  grid-column: 8 / span 5;
+  grid-row: 3;
 }
 
 .photos {
@@ -211,8 +266,16 @@
 @media (max-width: 900px) {
   .aboutTitle,
   .aboutCopy,
-  .photos {
+  .photos,
+  .milestones {
     grid-column: 1 / -1;
+  }
+  .aboutCopy {
+    grid-row: auto;
+  }
+  .milestones {
+    grid-row: auto;
+    order: 3;
   }
   .withPhotos .aboutCopy {
     grid-row: 3;
