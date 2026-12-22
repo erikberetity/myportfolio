@@ -102,7 +102,14 @@ const Hero: React.FC<{ hasWork: boolean }> = ({ hasWork }) => {
       </motion.div>
 
       <div className={styles.lede}>
-        <p className={styles.role}>{site.role}.</p>
+        <p className={styles.role}>
+          {site.role.map((line, i) => (
+            <React.Fragment key={line}>
+              {i > 0 && <br />}
+              {line}
+            </React.Fragment>
+          ))}
+        </p>
         <p className={styles.intro}>{site.intro}</p>
         <div className={styles.ctas}>
           <MagneticLink href={hasWork ? '#work' : '#playground'} className={styles.cta}>
