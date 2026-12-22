@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Hero — a poster: the name spans the page, the portrait stands in front of it,
+   Hero — a poster: the name spans the page, the portrait stands right under it,
    its black shirt runs straight into the dark Work section below.
    ========================================================================== */
 
@@ -8,8 +8,8 @@
   --name-fs: calc((100vw - 2 * var(--gutter)) / 6.9);
   --hero-h: clamp(620px, 100svh, 1100px);
   --name-top: calc(var(--nav-h) + 0.4vh);
-  /* portrait height so the curls rise over the lower ~40% of the letters */
-  --ph: calc((var(--hero-h) - var(--name-top) - 0.44 * var(--name-fs)) / 0.962);
+  /* portrait height so the curls start just under the name (no overlap) */
+  --ph: calc((var(--hero-h) - var(--name-top) - 0.86 * var(--name-fs)) / 0.962);
   --pw: min(calc(var(--ph) * 1.234), 72vw);
 
   position: relative;
@@ -277,7 +277,7 @@
     left: auto;
     bottom: auto;
     width: 112vw;
-    margin: calc(var(--name-fs) * -0.42) 0 0 -6vw;
+    margin: calc(var(--name-fs) * 0.1) 0 0 -6vw;
   }
 
   /* The lede becomes a dark band that continues the shirt. */
@@ -314,3 +314,4 @@
     margin-left: -12vw;
   }
 }
+
