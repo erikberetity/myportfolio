@@ -4,7 +4,7 @@ export const site = {
   name: 'Erik Beretity',
   nameLatin: ['Erik', 'Beretity'],
   nameCyrillic: ['Ерик', 'Беретић'], // Serbian Cyrillic, shown on hover / with the script toggle
-  role: 'Independent designer & developer',
+  role: 'IT Engineer & web\u00A0developer', // non-breaking space keeps "web developer" on one line
   location: 'Based in Hungary',
   reach: 'Working worldwide',
   intro: 'I build distinctive websites for people who care about what they do.',
